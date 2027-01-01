@@ -43,16 +43,20 @@ Documentation = "https://vedicreader.github.io/gcpeasy/"
 [project.scripts]
 gcpeasy = "gcpeasy.cli:main"
 
-[project.entry-points.nbdev]
-gcpeasy = "gcpeasy._modidx:d"
 
+[project.entry-points.fastship]
+gcpeasy = "gcpeasy._modidx:d"
 [tool.hatch.version]
 path = "gcpeasy/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["gcpeasy"]
 
-[tool.nbdev]
-
+[tool.fastship]
+ship-path = "nbs"
+math = "dollars"
+title = "gcpeasy"
+toc = true
+output = "../docs"
 [dependency-groups]
-dev = ["nbdev>=3.0.12"]
+dev = ["fastship>=0.1.56; python_version >= '3.11'", "google-api-python-client"]

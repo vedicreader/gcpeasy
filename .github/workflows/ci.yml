@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.10', '3.11', '3.12']
+        python-version: ['3.11', '3.12']
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,9 +25,9 @@ jobs:
           python -m pip install --upgrade pip
           # Tests run without the heavy google-cloud-* SDKs (they are
           # imported optionally and stubbed inside the notebook test cells).
-          pip install nbdev fastcore google-auth google-auth-httplib2 google-api-python-client
+          pip install fastship fastcore google-auth google-auth-httplib2 google-api-python-client
           pip install -e . --no-deps
-      - name: Run notebook tests (nbdev-test)
+      - name: Run notebook tests (ship-test)
         env:
           GCPEASY_QUIET: '1'
-        run: nbdev-test
+        run: ship-test
